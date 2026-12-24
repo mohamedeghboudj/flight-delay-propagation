@@ -1,0 +1,7 @@
+# Pilot protocol · 25 December 2026
+
+Study A simulates monitoring at scheduled gate departure minus 60 minutes for identifiable departures still at risk with valid outcomes. Predict departure delay ≥15 minutes and typical nonnegative lost minutes. Schedules are retrospective. Study B assumes the realized aircraft was known. Compare B0 schedule, B1 plus planned inbound context and ground opportunity, B2 plus observed inbound deviation on identical rows. Arrival plus five minutes must be no later than cutoff. Compare lags 0 and 15. Use adjacent same-carrier movements and positive scheduled gaps up to 360 minutes, with 240 and 720 as sensitivity limits.
+
+Fit expanding chronological prefixes. Validate Jan 15–21, Jan 22–31 and Feb 1–14. Purge immature events. Reserve Feb 15–28 and keep March locked. Lower mean Brier or MAE must also win a majority of folds. Prefer the simpler candidate on a tie. Flag AP loss over .01, recall loss over .02 at 10% hourly capacity or absolute calibration gap over .02. Retain a simpler reference when gains are unstable. Capacity comparisons pool scores retrospectively by UTC hour. Fix a threshold on validation for sequential replay. Replay the first Monday in the final selection block at 15 UTC.
+
+Use paired service-day block resampling (1,000 replicates, 3 and 7 days). Report uncertainty, omissions, severe delays and small-group suppression. No interventions or causal claims. Defer weather, clustering, graph learning, optimization, deployment, new sources and expansion beyond Q1.
