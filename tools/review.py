@@ -12,8 +12,18 @@ def git(*args):
 paths = set(git("ls-files", "-z").decode().split("\0")) - {""}
 for name in sorted(paths):
     p = PurePosixPath(name)
+    if name in {"reports/development.png", "reports/reliability.png"}:
+        from io import BytesIO
+        from PIL import Image
+        pic = git("show", ":" + name)
+        assert len(pic) < 1_000_000 and git("ls-files","-s","--",name).startswith(b"100")
+        with Image.open(BytesIO(pic)) as image:
+            assert image.format == "PNG" and set(image.info) <= {"Software","dpi"}
+            assert image.info["Software"] == "Flight delay pilot"
+            image.verify()
+        continue
     assert p.suffix in {".py", ".md", ".yml", ".json", ".ipynb"} or name in {
-        ".gitignore", "requirements.txt"
+        ".gitignore", ".gitattributes", "requirements.txt"
     }, name
     assert subprocess.run(["git", "check-ignore", "--no-index", "-q", "--", name]).returncode == 1, name
     assert git("ls-files", "-s", "--", name).startswith(b"100"), name
