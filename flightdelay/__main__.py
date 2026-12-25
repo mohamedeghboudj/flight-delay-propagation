@@ -12,6 +12,9 @@ def main():
     sub.add_parser("check")
     sub.add_parser("sample")
     sub.add_parser("calibrate")
+    sub.add_parser("freeze")
+    sub.add_parser("rehearse")
+    sub.add_parser("evaluate").add_argument("--frozen", action="store_true", required=True)
     sub.add_parser("train").add_argument("--study", choices=["schedule","rotation"], required=True)
     from .audit import audit, causes
     from .rotations import rotations
@@ -21,6 +24,10 @@ def main():
     p = sub.add_parser("prepare")
     p.add_argument("--months", nargs="+", choices=C["months"][:2], default=C["months"][:2])
     args = parser.parse_args()
+    if args.stage in ["freeze","rehearse","evaluate"]:
+        from .lock import freeze, evaluate
+        from .evaluation import rehearsal
+        return run(args.stage, {"freeze":freeze,"evaluate":evaluate,"rehearse":rehearsal}[args.stage])
     if args.stage == "calibrate":
         from .calibration import calibrate
         return run("calibrate", calibrate)
