@@ -11,6 +11,7 @@ def main():
     sub = parser.add_subparsers(dest="stage", required=True)
     sub.add_parser("check")
     sub.add_parser("sample")
+    sub.add_parser("report")
     sub.add_parser("calibrate")
     sub.add_parser("freeze")
     sub.add_parser("rehearse")
@@ -24,6 +25,9 @@ def main():
     p = sub.add_parser("prepare")
     p.add_argument("--months", nargs="+", choices=C["months"][:2], default=C["months"][:2])
     args = parser.parse_args()
+    if args.stage == "report":
+        from .reporting import report
+        return run("report", report)
     if args.stage in ["freeze","rehearse","evaluate"]:
         from .lock import freeze, evaluate
         from .evaluation import rehearsal
