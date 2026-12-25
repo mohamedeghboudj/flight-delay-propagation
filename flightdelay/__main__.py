@@ -11,6 +11,7 @@ def main():
     sub = parser.add_subparsers(dest="stage", required=True)
     sub.add_parser("check")
     sub.add_parser("sample")
+    sub.add_parser("calibrate")
     sub.add_parser("train").add_argument("--study", choices=["schedule","rotation"], required=True)
     from .audit import audit, causes
     from .rotations import rotations
@@ -20,6 +21,9 @@ def main():
     p = sub.add_parser("prepare")
     p.add_argument("--months", nargs="+", choices=C["months"][:2], default=C["months"][:2])
     args = parser.parse_args()
+    if args.stage == "calibrate":
+        from .calibration import calibrate
+        return run("calibrate", calibrate)
     if args.stage == "train":
         from .models import train
         return run(args.study, partial(train, study=args.study))
