@@ -12,6 +12,8 @@ This project compares schedule forecasts with a separate retrospective experimen
 
 ## Start locally
 
+Use the [Week 1 checkpoint](docs/week1.md) for an isolated January and early-February replication. It requires no March archive and never replaces the original experiment receipts.
+
 Use Conda base with the versions in [requirements.txt](requirements.txt). Run from the repository root.
 
 ```powershell

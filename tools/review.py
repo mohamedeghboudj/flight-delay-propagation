@@ -1,5 +1,6 @@
 """Local review of the exact staged tree before commit."""
 import json
+import posixpath
 import re
 import subprocess
 from pathlib import PurePosixPath
@@ -37,7 +38,8 @@ for name in sorted(paths):
     if name.endswith(".md"):
         for link in re.findall(r"\]\(([^)]+)\)", s):
             if not link.startswith(("https://", "#")):
-                assert str(p.parent / link.split("#")[0]) in paths, link
+                target = posixpath.normpath(str(p.parent / link.split("#")[0]))
+                assert target in paths, (name, link)
 for role in ("AUTHOR", "COMMITTER"):
     assert b"@users.noreply.github.com>" in git("var", f"GIT_{role}_IDENT")
 print(len(paths), "public files checked")
