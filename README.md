@@ -10,6 +10,16 @@ This project compares schedule forecasts with a separate retrospective experimen
 
 ![Departure risk, linkage and recovery in development](reports/development.png)
 
+## Week 2 team guides
+
+Start with your name. Each guide covers setup, the verified pilot and daily tasks for January 1–7, 2027. The three branches can start independently with the public evidence and synthetic tests. New analyses use development data only. March has already been scored.
+
+| Guide | Assignment | Branch |
+|---|---|---|
+| [Mohamed Charaf Eddine Deghboudj](docs/guides/01-mohamed.md) | Schedule forecasts and calibration | `week2/schedule` |
+| [Wissal Oulem](docs/guides/02-wissal.md) | Aircraft rotations and recovery | `week2/rotations` |
+| [Aymen Zahzouh](docs/guides/03-aymen.md) | Reported causes and evidence checks | `week2/causes` |
+
 ## Start locally
 
 Use the [Week 1 checkpoint](docs/week1.md) for an isolated January and early-February replication. It requires no March archive and never replaces the original experiment receipts.
