@@ -13,14 +13,18 @@ def git(*args):
 paths = set(git("ls-files", "-z").decode().split("\0")) - {""}
 for name in sorted(paths):
     p = PurePosixPath(name)
-    if name in {"reports/development.png", "reports/reliability.png"}:
+    if name in {"reports/development.png", "reports/reliability.png", "reports/week2-causes.png",
+                "reports/week2-inbound.png", "reports/week2-calibration.png", "reports/week2-selection.png"}:
         from io import BytesIO
         from PIL import Image
         pic = git("show", ":" + name)
         assert len(pic) < 1_000_000 and git("ls-files","-s","--",name).startswith(b"100")
         with Image.open(BytesIO(pic)) as image:
             assert image.format == "PNG" and set(image.info) <= {"Software","dpi"}
-            assert image.info["Software"] == "Flight delay pilot"
+            software = "Flight delay pilot"
+            if name in {"reports/week2-calibration.png", "reports/week2-selection.png"}:
+                software = "Matplotlib version3.11.0, https://matplotlib.org/"
+            assert image.info["Software"] == software
             image.verify()
         continue
     assert p.suffix in {".py", ".md", ".yml", ".json", ".ipynb"} or name in {
